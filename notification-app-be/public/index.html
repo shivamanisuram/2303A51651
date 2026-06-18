@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Notifications</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Campus hiring desk</p>
+          <h1>Priority Notifications</h1>
+        </div>
+        <button id="syncBtn" class="ghost">Sync test API</button>
+      </section>
+
+      <section class="summary">
+        <div>
+          <span id="totalCount">0</span>
+          <small>Total</small>
+        </div>
+        <div>
+          <span id="unreadCount">0</span>
+          <small>Unread</small>
+        </div>
+        <div>
+          <span id="pageCount">1</span>
+          <small>Pages</small>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div class="tabs" aria-label="notification type filter">
+          <button class="tab active" data-type="All">All</button>
+          <button class="tab" data-type="Placement">Placement</button>
+          <button class="tab" data-type="Result">Result</button>
+          <button class="tab" data-type="Event">Event</button>
+        </div>
+        <label class="check">
+          <input id="unreadOnly" type="checkbox" />
+          unread only
+        </label>
+      </section>
+
+      <section id="notice" class="notice hidden"></section>
+      <section id="list" class="list" aria-live="polite"></section>
+
+      <section class="pager">
+        <button id="prevBtn">Previous</button>
+        <span id="pageLabel">Page 1</span>
+        <button id="nextBtn">Next</button>
+      </section>
+
+      <section class="composer">
+        <h2>Add notification</h2>
+        <form id="createForm">
+          <input name="studentId" type="number" value="1042" min="1" aria-label="student id" />
+          <select name="type" aria-label="type">
+            <option>Placement</option>
+            <option>Result</option>
+            <option>Event</option>
+          </select>
+          <input name="message" placeholder="Write a short update" required />
+          <button type="submit">Create</button>
+        </form>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

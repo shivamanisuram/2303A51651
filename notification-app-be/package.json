@@ -1,0 +1,17 @@
+{
+  "name": "notification-app-be",
+  "version": "1.0.0",
+  "description": "Campus hiring notification backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "notifications",
+    "campus",
+    "rest-api"
+  ],
+  "author": "",
+  "license": "MIT"
+}

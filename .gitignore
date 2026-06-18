@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.env
+notification-app-be/data/
+notification-app-be/logs/

@@ -1,0 +1,37 @@
+### Health check
+GET http://localhost:5000/api/health
+
+### List priority notifications
+GET http://localhost:5000/api/notifications?page=1&limit=5&sort=priority
+
+### Filter unread placement notifications
+GET http://localhost:5000/api/notifications?type=Placement&unread=true&page=1&limit=10
+
+### Create one notification
+POST http://localhost:5000/api/notifications
+Content-Type: application/json
+
+{
+  "studentId": 1042,
+  "type": "Placement",
+  "message": "New interview slot opened for the placement drive"
+}
+
+### Notify many students
+POST http://localhost:5000/api/notifications/notify-all
+Content-Type: application/json
+
+{
+  "studentIds": [1042, 1043, 1044],
+  "type": "Placement",
+  "message": "Placement cell has shared a new company update"
+}
+
+### Mark as read
+PATCH http://localhost:5000/api/notifications/n-placement-001/read
+
+### Mark as unread
+PATCH http://localhost:5000/api/notifications/n-placement-001/unread
+
+### Sync external API when TEST_SERVER_TOKEN is configured
+POST http://localhost:5000/api/notifications/sync
