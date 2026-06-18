@@ -257,7 +257,7 @@ async function syncFromExternalApi() {
   const token = process.env.TEST_SERVER_TOKEN;
 
   if (!token) {
-    await Log("backend", "warn", "api", "TEST_SERVER_TOKEN missing; using local notifications");
+    await Log("backend", "warn", "service", "TEST_SERVER_TOKEN missing; using local notifications");
     return { synced: 0, source: "local", message: "Set TEST_SERVER_TOKEN to sync from test server." };
   }
 
@@ -278,7 +278,7 @@ async function syncFromExternalApi() {
   const byId = new Map(current.map((item) => [item.id, item]));
   normalized.forEach((item) => byId.set(item.id, item));
   await writeNotifications(Array.from(byId.values()));
-  await Log("backend", "info", "api", `Synced ${normalized.length} notifications`);
+  await Log("backend", "info", "service", `Synced ${normalized.length} notifications`);
 
   return { synced: normalized.length, source: "external" };
 }

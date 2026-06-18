@@ -50,6 +50,7 @@ The backend stores local review data in `notification-app-be/data/notifications.
 - fixed React frontend scaffold in `notification-app-fe`
 - stage-wise design answer in `notification-system-design.md`
 - Postman-style examples in `notification-app-be/postman-examples.http`
+- pre-test register/auth/logging notes in `docs/pre-test-setup.md`
 
 ## Screenshots
 

@@ -14,4 +14,4 @@ The helper validates the required assignment fields:
 - `level`: `debug`, `info`, `warn`, `error`, `fatal`
 - `package`: allowed backend/frontend/shared package names
 
-Logs are written to `notification-app-be/logs/app.log`. If `LOG_API_URL` and `TEST_SERVER_TOKEN` are configured, the same log payload is also posted to the remote log API. The backend uses this helper for startup, request, sync, creation, and error logs instead of console logging.
+Logs are written to `notification-app-be/logs/app.log`. If `TEST_SERVER_TOKEN` is configured, the same log payload is also posted to the remote log API at `http://4.224.186.213/evaluation-service/logs`. The backend uses this helper for startup, request, sync, creation, and error logs instead of console logging.

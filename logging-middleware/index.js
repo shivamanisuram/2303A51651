@@ -5,7 +5,6 @@ const allowed = {
   stack: new Set(["backend", "frontend"]),
   level: new Set(["debug", "info", "warn", "error", "fatal"]),
   backendPackage: new Set([
-    "api",
     "cache",
     "controller",
     "cron_job",
@@ -55,7 +54,8 @@ async function Log(stack, level, packageName, message, options = {}) {
   await fs.mkdir(path.dirname(filePath), { recursive: true });
   await fs.appendFile(filePath, `${JSON.stringify(normalized)}\n`, "utf8");
 
-  const logApiUrl = options.logApiUrl || process.env.LOG_API_URL;
+  const logApiUrl =
+    options.logApiUrl || process.env.LOG_API_URL || "http://4.224.186.213/evaluation-service/logs";
   const token = options.token || process.env.TEST_SERVER_TOKEN;
 
   if (logApiUrl && token && typeof fetch === "function") {
